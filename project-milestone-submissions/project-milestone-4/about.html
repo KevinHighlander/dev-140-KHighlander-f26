@@ -63,12 +63,15 @@
                     <legend>Contact information</legend>
                     <p id="required-hint">All fields are required.</p>
                     <label for="contact-name">Name</label>
-                    <input id="contact-name" name="name" autocomplete="name" required aria-describedby="required-hint name-error">
+                    <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="required-hint name-error">
                     <p class="field-error" id="name-error" aria-live="polite"></p>
                     <label for="contact-email">Email</label>
                     <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="required-hint email-hint email-error">
                     <p class="field-error" id="email-error" aria-live="polite"></p>
                     <p id="email-hint">Enter a valid email address.</p>
+                    <label for="contact-subject">Subject</label>
+                    <input id="contact-subject" name="subject" type="text" required aria-describedby="required-hint subject-error">
+                    <p class="field-error" id="subject-error" aria-live="polite"></p>
                     <label for="contact-message">Message</label>
                     <textarea id="contact-message" name="message" rows="5" required aria-describedby="required-hint message-error"></textarea>
                     <p class="field-error" id="message-error" aria-live="polite"></p>
