@@ -23,6 +23,7 @@ if (contactForm) {
     const fields = [
         { input: document.querySelector("#contact-name"), error: document.querySelector("#name-error"), required: "Please enter your name." },
         { input: document.querySelector("#contact-email"), error: document.querySelector("#email-error"), required: "Please enter your email address." },
+        { input: document.querySelector("#contact-subject"), error: document.querySelector("#subject-error"), required: "Please enter a subject." },
         { input: document.querySelector("#contact-message"), error: document.querySelector("#message-error"), required: "Please enter a message." }
     ];
     const formStatus = document.querySelector("#form-status");
@@ -47,7 +48,8 @@ if (contactForm) {
     fields.forEach((field) => {
         field.input.addEventListener("input", () => {
             formStatus.textContent = "";
-            if (field.input.hasAttribute("aria-invalid")) validateField(field);
+            field.error.textContent = "";
+            field.input.removeAttribute("aria-invalid");
         });
     });
 
@@ -62,9 +64,9 @@ if (contactForm) {
         formStatus.textContent = "Validation passed. Opening your email application; send the draft there.";
         const body = "Name: " + fields[0].input.value.trim() +
             "\nEmail: " + fields[1].input.value.trim() +
-            "\n\n" + fields[2].input.value.trim();
+            "\n\n" + fields[3].input.value.trim();
         window.location.href = "mailto:KHighlander@campus.edu?subject=" +
-            encodeURIComponent("Portfolio contact") + "&body=" + encodeURIComponent(body);
+            encodeURIComponent(fields[2].input.value.trim()) + "&body=" + encodeURIComponent(body);
     });
 }
 
