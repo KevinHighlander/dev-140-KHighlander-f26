@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HW8 | Form Validation and API Fetch</title>
+    <script src="script.js" defer></script>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.5; margin: 2rem auto; padding: 0 1rem; max-width: 600px; color: #172033; background: #f6f8fb; }
+        section { background: white; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid #d1d5db; border-radius: 8px; }
+        label { display: block; font-weight: bold; margin-top: 1rem; }
+        input, textarea { box-sizing: border-box; width: 100%; padding: .6rem; font: inherit; border: 1px solid #687386; border-radius: 4px; }
+        [aria-invalid="true"] { border: 2px solid #b91c1c; }
+        .error { color: #b91c1c; margin: .25rem 0; }
+        button { background: #1d4ed8; color: white; border: 0; border-radius: 4px; padding: .7rem 1rem; font: inherit; cursor: pointer; margin-top: 1rem; }
+        button:disabled { opacity: .65; cursor: wait; }
+        :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+        #form-status { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Homework 8: Form Validation and API Fetch</h1>
+        <section aria-labelledby="form-heading">
+            <h2 id="form-heading">Contact Form</h2>
+            <p>All four fields are required. This is a practice form; no message is sent.</p>
+            <form id="contact-form" novalidate>
+                <label for="first-name">First name</label>
+                <input id="first-name" name="firstName" type="text" autocomplete="given-name" required aria-describedby="first-name-error">
+                <p class="error" id="first-name-error" aria-live="polite"></p>
+
+                <label for="last-name">Last name</label>
+                <input id="last-name" name="lastName" type="text" autocomplete="family-name" required aria-describedby="last-name-error">
+                <p class="error" id="last-name-error" aria-live="polite"></p>
+
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                <p class="error" id="email-error" aria-live="polite"></p>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+                <p class="error" id="message-error" aria-live="polite"></p>
+
+                <button type="submit">Submit</button>
+                <p id="form-status" role="status"></p>
+            </form>
+        </section>
+
+        <section aria-labelledby="api-heading">
+            <h2 id="api-heading">Public API Example</h2>
+            <p>Fetch a sample user from JSONPlaceholder.</p>
+            <button id="fetch-button" type="button">Fetch User</button>
+            <p id="api-result" role="status"></p>
+        </section>
+    </main>
+</body>
+</html>
