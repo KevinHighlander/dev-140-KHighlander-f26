@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="School projects and future work by IT student Kevin Highlander.">
+    <meta name="description" content="School and independent projects by IT student Kevin Highlander.">
     <title>Kevin Highlander | Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,19 +33,78 @@
             <p>Each project gives me a chance to practice technical skills, solve problems, and improve the way I communicate my work.</p>
         </section>
 
-        <section class="content-section" aria-labelledby="school-heading">
+        <div class="filter-controls" hidden>
+            <label for="project-filter">Filter projects</label>
+            <select id="project-filter">
+                <option value="all">All projects</option>
+                <option value="web">Web development</option>
+                <option value="security">Cybersecurity</option>
+                <option value="ai">Artificial intelligence</option>
+                <option value="software">Software development</option>
+            </select>
+            <p id="filter-status" role="status">Showing all 7 projects.</p>
+        </div>
+
+        <section class="content-section" aria-labelledby="current-heading" data-project-group>
+            <div class="section-heading">
+                <p class="eyebrow">Independent development</p>
+                <h2 id="current-heading">Current Projects</h2>
+                <p>Independent research, software development, and cybersecurity projects.</p>
+            </div>
+            <div class="project-grid">
+                <article class="project-card" data-category="security">
+                    <div class="project-meta">
+                        <span>Active</span>
+                        <span>Cybersecurity</span>
+                    </div>
+                    <h3>CyberLaunch</h3>
+                    <p>My collection of cybersecurity, digital forensics, automation, and software development projects.</p>
+                    <p class="project-skill">Focus: Python, cybersecurity, automation</p>
+                    <div class="button-row">
+                        <a class="button button-secondary" href="https://github.com/KevinHighlander/CyberLaunch">View CyberLaunch on GitHub</a>
+                    </div>
+                </article>
+                <article class="project-card" data-category="ai">
+                    <div class="project-meta">
+                        <span>Active</span>
+                        <span>Artificial intelligence</span>
+                    </div>
+                    <h3>Kai AI — Operation JARVIS</h3>
+                    <p>An independent, locally operated AI assistant with voice interaction, research capabilities, and system monitoring.</p>
+                    <p class="project-skill">Focus: Python, Ollama, artificial intelligence</p>
+                    <p>Private repository · In development</p>
+                </article>
+                <article class="project-card" data-category="security">
+                    <div class="project-meta">
+                        <span>In development</span>
+                        <span>Android development</span>
+                    </div>
+                    <h3>CyberLaunch OS</h3>
+                    <p>An Android-based cybersecurity learning environment and command center.</p>
+                    <p class="project-skill">Focus: Kotlin, Android, Jetpack Compose</p>
+                    <div class="button-row">
+                        <a class="button button-secondary" href="https://github.com/KevinHighlander/CyberLaunch/tree/main/cyberlaunch-os">View CyberLaunch OS on GitHub</a>
+                    </div>
+                </article>
+                <article class="project-card" data-category="software">
+                    <div class="project-meta">
+                        <span>Version 2.0 complete</span>
+                        <span>Python automation</span>
+                    </div>
+                    <h3>Atlantic Hurricane Tracker</h3>
+                    <p>Python-powered weather monitoring and automated tropical storm tracking.</p>
+                    <p class="project-skill">Focus: Python, automation, weather data</p>
+                    <div class="button-row">
+                        <a class="button button-secondary" href="https://github.com/KevinHighlander/CyberLaunch/tree/main/hurricane-tracker">View Hurricane Tracker on GitHub</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="school-heading" data-project-group>
             <div class="section-heading">
                 <p class="eyebrow">Coursework</p>
                 <h2 id="school-heading">School projects</h2>
-            </div>
-            <div class="filter-controls" hidden>
-                <label for="project-filter">Filter projects</label>
-                <select id="project-filter">
-                    <option value="all">All projects</option>
-                    <option value="web">Web development</option>
-                    <option value="security">Cybersecurity</option>
-                </select>
-                <p id="filter-status" role="status">Showing all 3 projects.</p>
             </div>
             <div class="project-grid">
                 <article class="project-card" data-category="web">
@@ -77,6 +136,9 @@
                 </article>
             </div>
         </section>
+        <div class="content-section">
+            <a class="button button-secondary" href="https://github.com/KevinHighlander">Explore all my GitHub projects</a>
+        </div>
     </main>
 
     <footer class="site-footer">

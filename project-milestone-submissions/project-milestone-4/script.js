@@ -1,20 +1,28 @@
 "use strict";
 
-// DOM interaction: filter the existing portfolio cards without reloading.
+// DOM interaction: filter project cards across independent work and coursework.
+function applyProjectFilter(projectFilter, cards, groups, status) {
+    let visible = 0;
+    cards.forEach((card) => {
+        card.hidden = projectFilter.value !== "all" &&
+            card.dataset.category !== projectFilter.value;
+        if (!card.hidden) visible += 1;
+    });
+    groups.forEach((group) => {
+        group.hidden = !Array.from(group.querySelectorAll(".project-card")).some((card) => !card.hidden);
+    });
+    status.textContent = "Showing " + visible + " of " + cards.length + " projects.";
+}
+
 const projectFilter = document.querySelector("#project-filter");
 if (projectFilter) {
     const cards = document.querySelectorAll(".project-card");
+    const groups = document.querySelectorAll("[data-project-group]");
     const status = document.querySelector("#filter-status");
     document.querySelector(".filter-controls").hidden = false;
-    projectFilter.addEventListener("change", () => {
-        let visible = 0;
-        cards.forEach((card) => {
-            card.hidden = projectFilter.value !== "all" &&
-                card.dataset.category !== projectFilter.value;
-            if (!card.hidden) visible += 1;
-        });
-        status.textContent = "Showing " + visible + " of " + cards.length + " projects.";
-    });
+    const updateProjects = () => applyProjectFilter(projectFilter, cards, groups, status);
+    projectFilter.addEventListener("change", updateProjects);
+    updateProjects();
 }
 
 // Accessible form validation, with native validation as a no-JS fallback.
